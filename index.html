@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegas 21st Birthday - What Do You Want To Do?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0a0a0f;
+    color: #e8e8ec;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0a0a0f 100%);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5em;
+    font-weight: 700;
+    color: #f0c674;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero .subtitle {
+    font-size: 1.2em;
+    color: #888;
+    font-weight: 300;
+  }
+
+  .hero .dates {
+    margin-top: 20px;
+    font-size: 1em;
+    color: #aaa;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  .section {
+    margin-bottom: 60px;
+  }
+
+  .section-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 2em;
+    color: #f0c674;
+    margin-bottom: 8px;
+    padding-top: 40px;
+    border-top: 1px solid #222;
+  }
+
+  .section-intro {
+    color: #999;
+    margin-bottom: 30px;
+    font-size: 0.95em;
+    font-weight: 300;
+  }
+
+  .tier-label {
+    display: inline-block;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .tier-splurge { background: #3d1a1a; color: #f07878; }
+  .tier-sweet { background: #1a2e1a; color: #78c678; }
+  .tier-value { background: #1a1a2e; color: #7878f0; }
+
+  .card {
+    background: #111118;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: #444; }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4em;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .card .location {
+    font-size: 0.85em;
+    color: #666;
+    margin-bottom: 12px;
+  }
+
+  .card .desc {
+    color: #bbb;
+    font-weight: 300;
+    margin-bottom: 14px;
+  }
+
+  .card .details {
+    font-size: 0.9em;
+    color: #888;
+    margin-bottom: 14px;
+  }
+
+  .card .details strong { color: #ccc; }
+
+  .card .links a {
+    display: inline-block;
+    color: #f0c674;
+    text-decoration: none;
+    font-size: 0.85em;
+    font-weight: 500;
+    margin-right: 16px;
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+  }
+  .card .links a:hover { border-bottom-color: #f0c674; }
+
+  .tradeoff-box {
+    background: #16161e;
+    border-left: 3px solid #f0c674;
+    padding: 20px 24px;
+    margin: 30px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .tradeoff-box p {
+    color: #bbb;
+    font-weight: 300;
+  }
+  .tradeoff-box strong { color: #f0c674; }
+
+  .hotel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .hotel-card {
+    background: #111118;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .hotel-card:hover { border-color: #444; }
+  .hotel-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3em; color: #fff; margin-bottom: 6px; }
+  .hotel-card .price-hint { font-size: 0.85em; color: #666; margin-bottom: 10px; }
+  .hotel-card .pros { color: #78c678; font-size: 0.9em; margin-bottom: 6px; }
+  .hotel-card .cons { color: #f07878; font-size: 0.9em; margin-bottom: 10px; }
+  .hotel-card .links a { color: #f0c674; text-decoration: none; font-size: 0.85em; border-bottom: 1px solid transparent; }
+  .hotel-card .links a:hover { border-bottom-color: #f0c674; }
+  .hotel-current { border-color: #3a5a3a; }
+
+  .show-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #111118;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .show-card:hover { border-color: #444; }
+  .show-info { flex: 1; }
+  .show-info h3 { font-size: 1.1em; color: #fff; margin-bottom: 2px; }
+  .show-info .venue { font-size: 0.85em; color: #666; margin-bottom: 6px; }
+  .show-info .desc { font-size: 0.9em; color: #bbb; font-weight: 300; }
+  .show-meta { text-align: right; min-width: 120px; padding-left: 20px; }
+  .show-meta .duration { font-size: 0.85em; color: #888; }
+  .show-meta .links { margin-top: 6px; }
+  .show-meta .links a { color: #f0c674; text-decoration: none; font-size: 0.85em; }
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegas 21st Birthday - What Do You Want To Do?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0f; color: #e8e8ec; line-height: 1.7; font-size: 16px; }
+  .hero { text-align: center; padding: 80px 20px 60px; background: linear-gradient(180deg, #1a1a2e 0%, #0a0a0f 100%); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5em; font-weight: 700; color: #f0c674; margin-bottom: 10px; letter-spacing: 0.02em; }
+  .hero .subtitle { font-size: 1.2em; color: #888; font-weight: 300; }
+  .hero .dates { margin-top: 20px; font-size: 1em; color: #aaa; letter-spacing: 0.15em; text-transform: uppercase; }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .section { margin-bottom: 60px; }
+  .section-header { font-family: 'Playfair Display', serif; font-size: 2em; color: #f0c674; margin-bottom: 8px; padding-top: 40px; border-top: 1px solid #222; }
+  .section-intro { color: #999; margin-bottom: 30px; font-size: 0.95em; font-weight: 300; }
+  .tier-label { display: inline-block; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; padding: 4px 12px; border-radius: 4px; margin-bottom: 20px; }
+  .tier-splurge { background: #3d1a1a; color: #f07878; }
+  .tier-sweet { background: #1a2e1a; color: #78c678; }
+  .tier-value { background: #1a1a2e; color: #7878f0; }
+  .card { background: #111118; border: 1px solid #222; border-radius: 12px; padding: 28px; margin-bottom: 20px; transition: border-color 0.2s; }
+  .card:hover { border-color: #444; }
+  .card h3 { font-family: 'Playfair Display', serif; font-size: 1.4em; color: #fff; margin-bottom: 4px; }
+  .card .location { font-size: 0.85em; color: #666; margin-bottom: 12px; }
+  .card .desc { color: #bbb; font-weight: 300; margin-bottom: 14px; }
+  .card .details { font-size: 0.9em; color: #888; margin-bottom: 14px; }
+  .card .details strong { color: #ccc; }
+  .card .links a { display: inline-block; color: #f0c674; text-decoration: none; font-size: 0.85em; font-weight: 500; margin-right: 16px; padding: 4px 0; border-bottom: 1px solid transparent; }
+  .card .links a:hover { border-bottom-color: #f0c674; }
+  .tradeoff-box { background: #16161e; border-left: 3px solid #f0c674; padding: 20px 24px; margin: 30px 0; border-radius: 0 8px 8px 0; }
+  .tradeoff-box p { color: #bbb; font-weight: 300; }
+  .tradeoff-box strong { color: #f0c674; }
+  .hotel-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .hotel-card { background: #111118; border: 1px solid #222; border-radius: 12px; padding: 24px; }
+  .hotel-card:hover { border-color: #444; }
+  .hotel-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3em; color: #fff; margin-bottom: 6px; }
+  .hotel-card .price-hint { font-size: 0.85em; color: #666; margin-bottom: 10px; }
+  .hotel-card .pros { color: #78c678; font-size: 0.9em; margin-bottom: 6px; }
+  .hotel-card .cons { color: #f07878; font-size: 0.9em; margin-bottom: 10px; }
+  .hotel-card .links a { color: #f0c674; text-decoration: none; font-size: 0.85em; border-bottom: 1px solid transparent; }
+  .hotel-card .links a:hover { border-bottom-color: #f0c674; }
+  .hotel-current { border-color: #3a5a3a; }
+  .show-card { display: flex; justify-content: space-between; align-items: flex-start; background: #111118; border: 1px solid #222; border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; }
+  .show-card:hover { border-color: #444; }
+  .show-info { flex: 1; }
+  .show-info h3 { font-size: 1.1em; color: #fff; margin-bottom: 2px; }
+  .show-info .venue { font-size: 0.85em; color: #666; margin-bottom: 6px; }
+  .show-info .desc { font-size: 0.9em; color: #bbb; font-weight: 300; }
+  .show-meta { text-align: right; min-width: 120px; padding-left: 20px; }
+  .show-meta .duration { font-size: 0.85em; color: #888; }
+  .show-meta .links { margin-top: 6px; }
+  .show-meta .links a { color: #f0c674; text-decoration: none; font-size: 0.85em; }
+  @media (max-width: 600px) { .hero h1 { font-size: 2.4em; } .section-header { font-size: 1.6em; } .show-card { flex-direction: column; } .show-meta { text-align: left; padding-left: 0; margin-top: 10px; } }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Vegas</h1>
+  <div class="subtitle">Your 21st Birthday Trip</div>
+  <div class="dates">April 29 &ndash; May 3, 2026 &nbsp;&bull;&nbsp; 4 Nights</div>
+</div>
+<div class="container">
+<!-- HOTEL -->
+<div class="section">
+  <h2 class="section-header">Where We Stay</h2>
+  <p class="section-intro">We have a reservation at Aria that we can keep or swap. Here are the options &mdash; we want your vote.</p>
+  <div class="hotel-grid">
+    <div class="hotel-card hotel-current">
+      <h3>Aria Resort &amp; Casino</h3>
+      <div class="price-hint">Current reservation &bull; Cancellable</div>
+      <div class="pros">+ Modern, sleek property &bull; Great poker room on-site (24 tables) &bull; Mom&rsquo;s Marriott status = possible upgrades, F&amp;B credits &bull; Strong restaurant lineup</div>
+      <div class="cons">&minus; Not the most &ldquo;Vegas&rdquo; feeling &bull; Mid-Strip but not as walkable to some venues</div>
+      <div class="links"><a href="https://aria.mgmresorts.com/" target="_blank">Website &rarr;</a></div>
+    </div>
+    <div class="hotel-card">
+      <h3>The Cosmopolitan</h3>
+      <div class="price-hint">Similar price to Aria</div>
+      <div class="pros">+ Best vibe for a 21st &mdash; young, fun energy &bull; Chandelier Bar is iconic &bull; Same Marriott perks as Aria &bull; Walking distance to Caesars, Bellagio &bull; &eacute; by Jos&eacute; Andr&eacute;s is inside the hotel</div>
+      <div class="cons">&minus; No poker room on-site &bull; Rooms slightly smaller than Aria</div>
+      <div class="links"><a href="https://www.cosmopolitanlasvegas.com/" target="_blank">Website &rarr;</a> <a href="https://www.marriott.com/en-us/hotels/lasjw-the-cosmopolitan-of-las-vegas/overview/" target="_blank">Book via Marriott &rarr;</a></div>
+    </div>
+    <div class="hotel-card">
+      <h3>Caesars Palace</h3>
+      <div class="price-hint">Least expensive option &mdash; saves real money</div>
+      <div class="pros">+ Cheapest by a wide margin &bull; Guy Savoy &amp; Omnia both on-site &bull; Iconic property (Forum Shops, Garden of the Gods pool) &bull; Savings here could fund a better dinner or activity</div>
+      <div class="cons">&minus; Room quality varies wildly by tower &bull; Need Augustus tower to not feel like a downgrade &bull; Dated in parts</div>
+      <div class="links"><a href="https://www.caesars.com/caesars-palace" target="_blank">Website &rarr;</a></div>
+    </div>
+  </div>
+  <div class="tradeoff-box">
+    <p><strong>The tradeoff:</strong> Caesars saves enough to upgrade dinner or add an activity. Cosmo has the best birthday energy. Aria is the safe, solid pick we already have. Your call!</p>
+  </div>
+</div>
+<!-- DINNER -->
+<div class="section">
+  <h2 class="section-header">Birthday Dinner</h2>
+  <p class="section-intro">This is your night. We&rsquo;ve got options across a range &mdash; from a world-class tasting menu to a killer supper club with live music. What sounds like the most you?</p>
+  <div class="tier-label tier-splurge">Once-in-a-Lifetime</div>
+  <div class="card">
+    <h3>Guy Savoy</h3>
+    <div class="location">Caesars Palace</div>
+    <div class="desc">Classic French multi-course tasting menu in one of the most decorated restaurants in America. The artichoke and black truffle soup is legendary &mdash; they offer seconds. Forbes Five-Star, Wine Spectator Grand Award with a 12,000-bottle cellar. Own private valet entrance. Formal dress code (jackets for the guys).</div>
+    <div class="details"><strong>Hours:</strong> Tue&ndash;Sat, dinner only &bull; <strong>Style:</strong> Formal French tasting &bull; <strong>Dress:</strong> Jacket required</div>
+    <div class="links"><a href="https://www.caesars.com/caesars-palace/restaurants/guy-savoy" target="_blank">Website &rarr;</a> <a href="https://www.tripadvisor.com/Restaurant_Review-g45963-d1090864-Reviews-Restaurant_Guy_Savoy-Las_Vegas_Nevada.html" target="_blank">Reviews &rarr;</a></div>
+  </div>
+  <div class="card">
+    <h3>Jo&euml;l Robuchon</h3>
+    <div class="location">MGM Grand</div>
+    <div class="desc">Grand 10&ndash;12 course tasting menu in an art deco mansion setting. Former 3-Michelin-star, Forbes Five-Star. The most opulent dining room in Vegas. Recent reviews are more mixed on whether it still justifies the price, but the experience remains extraordinary.</div>
+    <div class="details"><strong>Hours:</strong> Mon, Thu&ndash;Sun, 5&ndash;9:30 PM &bull; <strong>Style:</strong> Grand French tasting &bull; <strong>Dress:</strong> Business elegance</div>
+    <div class="links"><a href="https://mgmgrand.mgmresorts.com/en/restaurants/joel-robuchon.html" target="_blank">Website &rarr;</a> <a href="https://www.tripadvisor.com/Restaurant_Review-g45963-d587787-Reviews-Joel_Robuchon-Las_Vegas_Nevada.html" target="_blank">Reviews &rarr;</a></div>
+  </div>
+  <div class="tier-label tier-sweet">Sweet Spot</div>
+  <div class="card">
+    <h3>&eacute; by Jos&eacute; Andr&eacute;s</h3>
+    <div class="location">The Cosmopolitan (hidden inside Jaleo)</div>
+    <div class="desc">A hidden 9-seat chef&rsquo;s counter tucked behind a glass door. Spanish avant-garde molecular gastronomy at its finest &mdash; full culinary theater. Extremely hard to get (only 9 seats, two seatings per night). Tickets open 3 months in advance.</div>
+    <div class="details"><strong>Hours:</strong> Tue&ndash;Sun, 5:30 PM &amp; 8:30 PM seatings &bull; <strong>Style:</strong> Avant-garde tasting counter &bull; <strong>Seats:</strong> 9 only</div>
+    <div class="links"><a href="https://www.ebyjoseandres.com/" target="_blank">Website &rarr;</a> <a href="https://www.yelp.com/biz/%C3%A9-by-jos%C3%A9-andr%C3%A9s-las-vegas-10" target="_blank">Reviews &amp; Photos &rarr;</a> <a href="https://www.sevenrooms.com/experiences/eatjaleolasvegas/-by-jos-andr-s-7212441573" target="_blank">Book &rarr;</a></div>
+  </div>
+  <div class="card">
+    <h3>L&rsquo;Atelier de Jo&euml;l Robuchon</h3>
+    <div class="location">MGM Grand</div>
+    <div class="desc">Counter-style 9&ndash;10 course tasting menu where you sit at a bar and watch the kitchen create each dish. More relaxed than the main Robuchon but still Michelin-level. The Discovery Menu is the move &mdash; interactive, creative, great energy for a celebration.</div>
+    <div class="details"><strong>Hours:</strong> Mon, Thu&ndash;Sun, 5&ndash;9:30 PM &bull; <strong>Style:</strong> Counter tasting &bull; <strong>Dress:</strong> Business casual</div>
+    <div class="links"><a href="https://jrobuchon.com/our_locations/latelier-de-joel-robuchon-las-vegas/" target="_blank">Website &rarr;</a> <a href="https://www.tripadvisor.com/Restaurant_Review-g45963-d15009041-Reviews-L_Atelier_de_Joel_Robuchon-Las_Vegas_Nevada.html" target="_blank">Reviews &rarr;</a></div>
+  </div>
+  <div class="card">
+    <h3>Wing Lei</h3>
+    <div class="location">Wynn Las Vegas</div>
+    <div class="desc">The first Chinese restaurant in North America to earn a Michelin star. Two standout options: the Chef&rsquo;s Tasting Menu or the Imperial Duck Tasting &mdash; where Peking duck is carved tableside with mandarin cr&ecirc;pes, plus duck shu mai, duck fried rice, and more. The duck tasting is theatrical and the crowd favorite.</div>
+    <div class="details"><strong>Hours:</strong> Mon, Thu&ndash;Sun, 5:30&ndash;9:30/10 PM &bull; <strong>Style:</strong> Elevated Chinese &bull; <strong>Dress:</strong> Business casual</div>
+    <div class="links"><a href="https://www.wynnlasvegas.com/dining/fine-dining/wing-lei" target="_blank">Website &rarr;</a> <a href="https://www.wynnlasvegas.com/menus/wing-lei/main" target="_blank">Menu &rarr;</a> <a href="https://www.tripadvisor.com/Restaurant_Review-g45963-d613925-Reviews-Wing_Lei-Las_Vegas_Nevada.html" target="_blank">Reviews &rarr;</a></div>
+  </div>
+  <div class="card">
+    <h3>Bazaar Meat by Jos&eacute; Andr&eacute;s</h3>
+    <div class="location">The Palazzo at The Venetian</div>
+    <div class="desc">Theatrical meat-focused fine dining. Fire-roasted king crab legs, A5 wagyu, whole suckling pig. Big, celebratory, a little wild. Not reverential fine dining &mdash; more like a party where the food happens to be extraordinary.</div>
+    <div class="details"><strong>Style:</strong> Theatrical meat feast &bull; <strong>Vibe:</strong> Celebratory, spectacle</div>
+    <div class="links"><a href="https://www.thebazaar.com/location/las-vegas/" target="_blank">Website &rarr;</a> <a href="https://www.thebazaar.com/menu/las-vegas-tasting-menu/" target="_blank">Tasting Menu &rarr;</a></div>
+  </div>
+  <div class="tier-label tier-value">Great Night Out</div>
+  <div class="card">
+    <h3>Delilah</h3>
+    <div class="location">Wynn Las Vegas</div>
+    <div class="desc">A glamorous supper club with live entertainment &mdash; think old Hollywood meets modern Vegas. Live music, incredible atmosphere, strong steaks and seafood. 21+ after 7 PM, which makes it literally perfect for a 21st birthday. Probably the best &ldquo;birthday party vibe&rdquo; on the list.</div>
+    <div class="details"><strong>Hours:</strong> Dinner nightly &bull; <strong>Style:</strong> Supper club &bull; <strong>Vibe:</strong> High energy, celebratory &bull; <strong>Age:</strong> 21+ after 7 PM</div>
+    <div class="links"><a href="https://www.wynnlasvegas.com/dining/fine-dining/delilah" target="_blank">Website &rarr;</a> <a href="https://www.yelp.com/biz/delilah-las-vegas" target="_blank">Reviews &amp; Photos &rarr;</a></div>
+  </div>
+  <div class="card">
+    <h3>Wakuda</h3>
+    <div class="location">The Venetian</div>
+    <div class="desc">Modern Japanese from Michelin-starred chef Tetsuya Wakuda. Gorgeous space with terrace dining overlooking the Strip. The prix fixe is a great value. For a special experience, there&rsquo;s also a hidden 8-seat omakase room with a 10&ndash;15 course meal.</div>
+    <div class="details"><strong>Style:</strong> Modern Japanese &bull; <strong>Options:</strong> Prix fixe or private omakase room</div>
+    <div class="links"><a href="https://www.wakudajapanese.com/las-vegas/" target="_blank">Website &rarr;</a> <a href="https://www.venetianlasvegas.com/dining/restaurants/wakuda.html" target="_blank">Venetian Page &rarr;</a> <a href="https://www.yelp.com/biz/wakuda-las-vegas-2" target="_blank">Reviews &amp; Photos &rarr;</a></div>
+  </div>
+  <div class="tradeoff-box">
+    <p><strong>The tradeoff:</strong> The top-tier restaurants are a big investment &mdash; choosing a mid-tier option frees up budget for activities (like aerial dogfighting or supercar racing) or a better hotel. But it&rsquo;s your birthday, so if a dream dinner is the priority, we&rsquo;ll make it work.</p>
+  </div>
+</div>
+<!-- ACTIVITIES -->
+<div class="section">
+  <h2 class="section-header">High-Adrenaline Activities</h2>
+  <p class="section-intro">We want to do one big thing. These range from &ldquo;this is cool&rdquo; to &ldquo;this might be the most insane thing I&rsquo;ve ever done.&rdquo; There&rsquo;s a real cost difference between them, so think about what excites you most.</p>
+  <div class="tier-label tier-splurge">Category A: The Big One</div>
+  <div class="card">
+    <h3>Sky Combat Ace</h3>
+    <div class="location">North Las Vegas Airport &bull; ~3 hrs door-to-door with hotel pickup</div>
+    <div class="desc">Real aerial dogfighting in Extra 330 aerobatic stunt planes over the Las Vegas desert. These are the same planes used to train the cast of <em>Top Gun: Maverick</em>. You fly with a veteran fighter pilot and actually engage in air-to-air combat maneuvers &mdash; barrel rolls, split-S turns, inverted flight. This is not a simulation. Two of us would do this one.</div>
+    <div class="details"><strong>Includes:</strong> Hotel pickup/dropoff, pre-flight briefing, flight, post-flight video &bull; <strong>Duration:</strong> ~3 hours total &bull; <strong>Open:</strong> Daily 8 AM&ndash;5 PM</div>
+    <div class="links"><a href="https://www.skycombatace.com/" target="_blank">Website &rarr;</a> <a href="https://www.skycombatace.com/experiences" target="_blank">Experiences &rarr;</a> <a href="https://www.tripadvisor.com/Attraction_Review-g45981-d2072017-Reviews-Sky_Combat_Ace-North_Las_Vegas_Nevada.html" target="_blank">Reviews &rarr;</a></div>
+  </div>
+  <div class="tier-label tier-sweet">Category B: Still Incredible, More Accessible</div>
+  <div class="card">
+    <h3>Exotics Racing / SPEEDVEGAS</h3>
+    <div class="location">14200 S Las Vegas Blvd &bull; 15 min from Strip &bull; Free shuttle from Aria</div>
+    <div class="desc">Drive supercars on a real 1.3-mile racetrack. Choose from 50+ cars &mdash; Ferrari, Lamborghini, McLaren, Porsche, Aston Martin. The track has a 2,000-foot straightaway and F1-grade safety barriers. No experience needed. They also have go-karts and off-road trucks.</div>
+    <div class="details"><strong>Includes:</strong> Instruction, helmet, laps &bull; <strong>Extras:</strong> Go-karts, off-road, drifting ride-along &bull; <strong>Open:</strong> Daily 9 AM&ndash;5 PM</div>
+    <div class="links"><a href="https://exoticsracing.com/" target="_blank">Exotics Racing &rarr;</a> <a href="https://speedvegas.com/" target="_blank">SPEEDVEGAS &rarr;</a> <a href="https://exoticsracing.com/driving-experience/" target="_blank">Book &rarr;</a> <a href="https://www.tripadvisor.com/Attraction_Review-g45963-d1628624-Reviews-Exotics_Racing-Las_Vegas_Nevada.html" target="_blank">Reviews &rarr;</a></div>
+  </div>
+  <div class="card">
+    <h3>Battlefield Vegas</h3>
+    <div class="location">1 block from the Strip</div>
+    <div class="desc">The largest collection of firearms available for public use in the US &mdash; 400+ full-auto machine guns. Shoot everything from an AK-47 to a Barrett .50 cal sniper rifle. Video game&ndash;themed packages. Outdoor experiences include tanks and flamethrowers. Free hotel pickup in actual military Humvees.</div>
+    <div class="details"><strong>Includes:</strong> Instruction, ammo, eye/ear protection, targets &bull; <strong>Extras:</strong> Outdoor range, tank experience, flamethrower &bull; <strong>Open:</strong> Daily</div>
+    <div class="links"><a href="https://www.battlefieldvegas.com/" target="_blank">Website &rarr;</a> <a href="https://www.battlefieldvegas.com/packages/" target="_blank">Packages &rarr;</a></div>
+  </div>
+  <div class="tradeoff-box">
+    <p><strong>The tradeoff:</strong> Sky Combat Ace is on a completely different level of intensity, but it costs significantly more. Choosing racing or shooting instead frees up budget for a nicer dinner or other experiences. What matters more to you &mdash; the meal of a lifetime or dogfighting in a stunt plane?</p>
+  </div>
+</div>
+<!-- SHOWS -->
+<div class="section">
+  <h2 class="section-header">Shows</h2>
+  <p class="section-intro">Our dates overlap with some great stuff. Magic shows, the Sphere, or both?</p>
+  <h3 style="font-family: 'Playfair Display', serif; color: #f0c674; font-size: 1.2em; margin: 30px 0 16px;">The Sphere</h3>
+  <div class="show-card">
+    <div class="show-info">
+      <h3>Phish at the Sphere</h3>
+      <div class="venue">The Sphere &bull; Apr 30, May 1, May 2</div>
+      <div class="desc">Full immersive Sphere concert experience &mdash; 16K wraparound visuals, 167,000 speakers, haptic seats. Whether or not you&rsquo;re into Phish, seeing <em>any</em> concert in this venue is genuinely unlike anything else.</div>
+    </div>
+    <div class="show-meta">
+      <div class="duration">~3 hrs</div>
+      <div class="links"><a href="https://www.ticketmaster.com/phish-tickets/artist/730854" target="_blank">Tickets &rarr;</a></div>
+    </div>
+  </div>
+  <div class="show-card">
+    <div class="show-info">
+      <h3>The Wizard of Oz</h3>
+      <div class="venue">The Sphere &bull; Daily screenings</div>
+      <div class="desc">Immersive 16K screening with haptic seats, environmental scents, and sensory effects. Not exactly a &ldquo;show&rdquo; &mdash; more of a sensory experience worth doing once just to see what the Sphere can do.</div>
+    </div>
+    <div class="show-meta">
+      <div class="duration">~70 min</div>
+      <div class="links"><a href="https://www.thesphere.com/shows" target="_blank">Tickets &rarr;</a></div>
+    </div>
+  </div>
+  <h3 style="font-family: 'Playfair Display', serif; color: #f0c674; font-size: 1.2em; margin: 30px 0 16px;">Magic</h3>
+  <div class="show-card">
+    <div class="show-info">
+      <h3>David Goldrake &ldquo;Imaginarium&rdquo;</h3>
+      <div class="venue">The Magicians Room at LINQ Promenade &bull; 8:30 PM</div>
+      <div class="desc">Grand illusions in an intimate 225-seat magic speakeasy. Underwater escape, mentalism, 3D video mapping. People are calling it the best magic show in Vegas right now. New venue (opened Dec 2025), no bad seats. Also: Late Night Magic at 10:30 PM (adults-only, looser vibe).</div>
+    </div>
+    <div class="show-meta">
+      <div class="duration">75 min</div>
+      <div class="links"><a href="https://themagiciansroom.com/" target="_blank">Tickets &rarr;</a></div>
+    </div>
+  </div>
+  <div class="show-card">
+    <div class="show-info">
+      <h3>Shin Lim &ldquo;Limitless&rdquo;</h3>
+      <div class="venue">Palazzo Theatre (Venetian) &bull; Wed&ndash;Sun 7:30 PM</div>
+      <div class="desc">Two-time America&rsquo;s Got Talent winner. Pure sleight-of-hand card magic performed in silence to music. If you appreciate craft and artistry over flash, this is the one. Widely considered the best magic show in Vegas for technique.</div>
+    </div>
+    <div class="show-meta">
+      <div class="duration">90 min</div>
+      <div class="links"><a href="https://www.venetianlasvegas.com/entertainment/shin-lim.html" target="_blank">Tickets &rarr;</a></div>
+    </div>
+  </div>
+  <div class="show-card">
+    <div class="show-info">
+      <h3>Penn &amp; Teller</h3>
+      <div class="venue">Rio (off-Strip, ~10 min cab) &bull; 9:00 PM select nights</div>
+      <div class="desc">Longest-running headliners in Vegas history. Comedy meets magic &mdash; irreverent, funny, mind-bending. They hang out in the lobby after every show for free meet &amp; greets and photos. Nice birthday touch.</div>
+    </div>
+    <div class="show-meta">
+      <div class="duration">90 min</div>
+      <div class="links"><a href="https://www.riolasvegas.com/shows/penn-teller" target="_blank">Tickets &rarr;</a></div>
+    </div>
+  </div>
+  <div class="show-card">
+    <div class="show-info">
+      <h3>Criss Angel &ldquo;Mindfreak&rdquo;</h3>
+      <div class="venue">Planet Hollywood &bull; Select nights</div>
+      <div class="desc">High-energy spectacle &mdash; 75+ illusions, pyrotechnics, 3D visuals. More rock concert than magic show. Polarizing but undeniably big production.</div>
+    </div>
+    <div class="show-meta">
+      <div class="duration">90 min</div>
+      <div class="links"><a href="https://www.crissangel.com/" target="_blank">Website &rarr;</a></div>
+    </div>
+  </div>
+</div>
+<!-- ALSO -->
+<div class="section">
+  <h2 class="section-header">Also On the Agenda</h2>
+  <div class="card">
+    <h3>Poker</h3>
+    <div class="desc">$1/3 NL cash games. Top rooms: Wynn (beautiful, 28 tables), Aria (convenient if staying there), Resorts World (newest room, softest games). Download the Bravo Poker Live app to check wait lists in real time.</div>
+  </div>
+  <div class="card">
+    <h3>Omnia Nightclub</h3>
+    <div class="location">Caesars Palace</div>
+    <div class="desc">One of the top clubs in Vegas. Open Tue, Fri, Sat, Sun nights. Resident DJs include Tiesto, Zedd, Steve Aoki, Martin Garrix. The kinetic chandelier in the main room is genuinely impressive. We&rsquo;d do GA. April lineup hasn&rsquo;t dropped yet.</div>
+    <div class="links"><a href="https://www.omnianightclub.com/" target="_blank">Website &rarr;</a></div>
+  </div>
+</div>
+<div style="text-align: center; padding: 60px 20px; color: #444; font-size: 0.85em;">
+  <p>Let us know what calls to you and we&rsquo;ll build the itinerary around it.</p>
+</div>
+</div>
+</body>
+  </html>
